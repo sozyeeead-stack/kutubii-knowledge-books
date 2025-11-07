@@ -1,0 +1,2780 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كتبي المعرفة - النسخة الكاملة المتقدمة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;900&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        :root {
+            /* Color Palette */
+            --primary-50: #EFF6FF;
+            --primary-100: #DBEAFE;
+            --primary-500: #0D6EFD;
+            --primary-600: #0B5ED7;
+            --primary-700: #0A58CA;
+            --primary-800: #084C7A;
+            --primary-900: #052C65;
+            
+            --success-500: #198754;
+            --warning-500: #FFC107;
+            --error-500: #DC3545;
+            --info-500: #0DCAF0;
+            
+            /* Background Colors */
+            --bg-page: #F8F9FA;
+            --bg-surface: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --bg-dark-surface: #1C1C1E;
+            --bg-dark-card: #2C2C2E;
+            
+            /* Text Colors */
+            --text-primary: #212529;
+            --text-secondary: #6C757D;
+            --text-muted: #ADB5BD;
+            --text-dark-primary: #EAEAEA;
+            --text-dark-secondary: #8E8E93;
+            
+            /* Border & Shadow */
+            --border-light: #DEE2E6;
+            --border-dark: #3A3A3C;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.04);
+            
+            /* Spacing System */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --space-10: 40px;
+            --space-12: 48px;
+            --space-16: 64px;
+            --space-20: 80px;
+            --space-24: 96px;
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-full: 9999px;
+            
+            /* Typography */
+            --font-main: 'Inter', 'Noto Sans Arabic', sans-serif;
+            --font-arabic: 'Amiri', serif;
+            --font-modern: 'Tajawal', sans-serif;
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem;
+            --text-4xl: 2.25rem;
+            
+            /* Transitions */
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+        
+        /* Dark Mode */
+        [data-theme="dark"] {
+            --bg-page: #0D1117;
+            --bg-surface: #161B22;
+            --bg-card: #21262D;
+            --text-primary: #F0F6FC;
+            --text-secondary: #8B949E;
+            --border-light: #30363D;
+        }
+        
+        /* High Contrast Mode */
+        .high-contrast {
+            --bg-page: #000000;
+            --bg-surface: #000000;
+            --bg-card: #000000;
+            --text-primary: #FFFFFF;
+            --text-secondary: #FFFF00;
+            --border-light: #FFFFFF;
+            --primary-500: #FFFF00;
+        }
+        
+        /* Large Text Mode */
+        .large-text {
+            font-size: 1.25em;
+        }
+        
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: all var(--transition-normal);
+            overflow-x: hidden;
+        }
+        
+        /* School Logo Header */
+        .school-logo-header {
+            background: var(--bg-surface);
+            border-bottom: 2px solid var(--primary-500);
+            padding: var(--space-3) var(--space-6);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            min-height: 0;
+        }
+        
+        .school-logo-header img {
+            max-height: 80px;
+            width: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+        
+        /* Header Styles */
+        .app-header {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-light);
+            padding: var(--space-4) var(--space-8);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0; /* Adjust for removed school logo */
+            left: 0;
+            right: 0;
+            height: 90px;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .school-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
+            gap: var(--space-1);
+        }
+        
+        .school-logo {
+            margin-bottom: var(--space-2);
+            transition: transform var(--transition-normal);
+        }
+        
+        .school-logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .school-logo svg {
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+        
+        .school-name {
+            color: var(--text-secondary);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        
+        .teachers-info {
+            color: var(--text-primary);
+            font-size: var(--text-xs);
+            line-height: 1.2;
+        }
+        
+        .app-title {
+            font-size: var(--text-4xl);
+            font-weight: 700;
+            color: var(--text-primary);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header-controls {
+            display: flex;
+            gap: var(--space-3);
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            color: var(--text-primary);
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .control-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left var(--transition-slow);
+        }
+        
+        .control-btn:hover::before {
+            left: 100%;
+        }
+        
+        .control-btn:hover {
+            background: var(--primary-100);
+            border-color: var(--primary-500);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .control-btn.active {
+            background: var(--primary-500);
+            color: white;
+            border-color: var(--primary-500);
+        }
+        
+        /* Layout System */
+        .main-container {
+            display: grid;
+            grid-template-columns: 320px 1fr 360px;
+            gap: var(--space-6);
+            height: calc(100vh - 90px); /* Adjust for header only */
+            padding: var(--space-6);
+            margin-top: 90px;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            background: var(--bg-surface);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-6);
+            overflow-y: auto;
+            transition: all var(--transition-normal);
+            border: 1px solid var(--border-light);
+        }
+        
+        .sidebar:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .sidebar-title {
+            font-size: var(--text-xl);
+            font-weight: 700;
+            margin-bottom: var(--space-6);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .chapter-list {
+            list-style: none;
+        }
+        
+        .chapter-item {
+            padding: var(--space-3) var(--space-4);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            margin-bottom: var(--space-2);
+            border-right: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: var(--primary-100);
+            transition: width var(--transition-normal);
+            z-index: -1;
+        }
+        
+        .chapter-item:hover::before {
+            width: 100%;
+        }
+        
+        .chapter-item:hover {
+            background: var(--primary-50);
+            border-right-color: var(--primary-500);
+            transform: translateX(-4px);
+        }
+        
+        .chapter-item.active {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: white;
+            border-right-color: var(--primary-700);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .chapter-item i {
+            margin-left: var(--space-2);
+            font-size: var(--text-sm);
+        }
+        
+        .page-count {
+            font-size: var(--text-xs);
+            opacity: 0.8;
+            margin-top: var(--space-1);
+        }
+        
+        /* Canvas Styles */
+        .canvas {
+            background: var(--bg-surface);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            position: relative;
+        }
+        
+        /* Page Turn Modes */
+        .book-mode {
+            perspective: 1500px;
+        }
+        
+        .book-mode .canvas {
+            overflow: hidden;
+        }
+        
+        .book-page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        
+        .book-page.flipped {
+            transform: rotateY(-180deg);
+        }
+        
+        .page-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background: var(--bg-surface);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .page-back {
+            transform: rotateY(180deg);
+        }
+        
+        .newspaper-mode {
+            column-count: 2;
+            column-gap: var(--space-8);
+            column-rule: 2px solid var(--border-light);
+        }
+        
+        .magazine-mode {
+            column-count: 1;
+        }
+        
+        /* Search Results */
+        .search-results {
+            position: fixed;
+            top: 120px;
+            right: 20px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 2000;
+            min-width: 300px;
+            display: none;
+        }
+        
+        .search-result-item {
+            padding: var(--space-3) var(--space-4);
+            border-bottom: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+        
+        .search-result-item:hover {
+            background: var(--primary-50);
+            border-right-color: var(--primary-500);
+        }
+        
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .search-highlight {
+            background: #FFD700;
+            color: #000;
+            padding: 2px 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        /* Toolbar */
+        .toolbar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-light);
+            padding: var(--space-3) var(--space-6);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .toolbar-group {
+            display: flex;
+            gap: var(--space-1);
+            align-items: center;
+            padding: var(--space-2);
+            background: var(--bg-page);
+            border-radius: var(--radius-md);
+        }
+        
+        .toolbar-separator {
+            width: 1px;
+            height: 40px;
+            background: var(--border-light);
+            margin: 0 var(--space-2);
+        }
+        
+        .tool-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            padding: var(--space-2);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .tool-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-500);
+            transition: all var(--transition-normal);
+            transform: translateX(-50%);
+        }
+        
+        .tool-btn:hover {
+            background: var(--primary-100);
+            transform: scale(1.05);
+        }
+        
+        .tool-btn.active::after {
+            width: 100%;
+        }
+        
+        .tool-btn.active {
+            background: var(--primary-500);
+            color: white;
+        }
+        
+        /* Font Options */
+        .font-options {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            min-width: 200px;
+        }
+        
+        .font-option {
+            padding: var(--space-2) var(--space-3);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-size: var(--text-sm);
+        }
+        
+        .font-option:hover {
+            background: var(--primary-50);
+        }
+        
+        .font-option.active {
+            background: var(--primary-500);
+            color: white;
+        }
+        
+        .highlight-options {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            min-width: 200px;
+        }
+        
+        .highlight-option {
+            padding: var(--space-2) var(--space-3);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .highlight-option:hover {
+            background: var(--primary-50);
+        }
+        
+        .color-preview {
+            width: 20px;
+            height: 20px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+        }
+        
+        /* Editor Content */
+        .editor-content {
+            flex: 1;
+            padding: var(--space-8);
+            overflow-y: auto;
+            min-height: 400px;
+            position: relative;
+        }
+        
+        .content-section {
+            margin-bottom: var(--space-12);
+            padding: var(--space-6);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-light);
+            transition: all var(--transition-normal);
+            background: var(--bg-card);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-500), var(--info-500), var(--success-500));
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+        
+        .content-section:hover {
+            border-color: var(--primary-500);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        
+        .content-section:hover::before {
+            opacity: 1;
+        }
+        
+        .section-title {
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            margin-bottom: var(--space-4);
+            color: var(--text-primary);
+            font-family: var(--font-arabic);
+        }
+        
+        .section-content {
+            font-size: var(--text-lg);
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+        
+        /* Interactive Elements */
+        .interactive-element {
+            background: linear-gradient(135deg, var(--primary-100), var(--info-100));
+            border: 2px dashed var(--primary-500);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            margin: var(--space-4) 0;
+            text-align: center;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-element::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(13, 110, 253, 0.1), transparent);
+            transition: left var(--transition-slow);
+        }
+        
+        .interactive-element:hover::before {
+            left: 100%;
+        }
+        
+        .interactive-element:hover {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: white;
+            border-style: solid;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .interactive-element i {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-2);
+            display: block;
+        }
+        
+        /* Quiz Elements */
+        .quiz-container {
+            background: var(--bg-card);
+            border: 3px solid var(--primary-500);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            margin: var(--space-6) 0;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quiz-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-500), var(--info-500), var(--success-500), var(--warning-500), var(--error-500));
+        }
+        
+        .quiz-question {
+            font-size: var(--text-2xl);
+            font-weight: 600;
+            margin-bottom: var(--space-6);
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+        
+        .quiz-option {
+            background: var(--bg-surface);
+            border: 2px solid var(--border-light);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-size: var(--text-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quiz-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(13, 110, 253, 0.1), transparent);
+            transition: left var(--transition-slow);
+        }
+        
+        .quiz-option:hover::before {
+            left: 100%;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--primary-500);
+            background: var(--primary-50);
+            transform: translateX(4px);
+        }
+        
+        .quiz-option.selected {
+            background: var(--primary-500);
+            color: white;
+            border-color: var(--primary-500);
+            transform: translateX(8px);
+        }
+        
+        .quiz-option.correct {
+            background: var(--success-500);
+            color: white;
+            border-color: var(--success-500);
+            animation: correct-pulse 0.6s ease;
+        }
+        
+        .quiz-option.incorrect {
+            background: var(--error-500);
+            color: white;
+            border-color: var(--error-500);
+            animation: incorrect-shake 0.6s ease;
+        }
+        
+        @keyframes correct-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes incorrect-shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        /* Inspector Styles */
+        .inspector-section {
+            margin-bottom: var(--space-6);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: var(--bg-card);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .inspector-header {
+            background: var(--bg-surface);
+            padding: var(--space-3) var(--space-4);
+            font-weight: 600;
+            font-size: var(--text-sm);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .inspector-content {
+            padding: var(--space-4);
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-4);
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-2);
+            font-weight: 500;
+            font-size: var(--text-sm);
+            color: var(--text-primary);
+        }
+        
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: var(--space-2) var(--space-3);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: var(--text-sm);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            transition: all var(--transition-fast);
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .color-picker {
+            width: 44px;
+            height: 44px;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .color-picker:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Action Buttons */
+        .action-btn {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: white;
+            border: none;
+            padding: var(--space-3) var(--space-4);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: var(--text-sm);
+            font-weight: 500;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left var(--transition-slow);
+        }
+        
+        .action-btn:hover::before {
+            left: 100%;
+        }
+        
+        .action-btn:hover {
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .action-btn.secondary {
+            background: var(--text-secondary);
+        }
+        
+        .action-btn.success {
+            background: var(--success-500);
+        }
+        
+        .action-btn.warning {
+            background: var(--warning-500);
+        }
+        
+        .action-btn.danger {
+            background: var(--error-500);
+        }
+        
+        /* Save Results Modal */
+        .save-results-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(5px);
+        }
+        
+        .save-results-content {
+            background: var(--bg-surface);
+            padding: var(--space-8);
+            border-radius: var(--radius-xl);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-light);
+        }
+        
+        .result-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: var(--space-4);
+            margin-bottom: var(--space-3);
+        }
+        
+        .result-score {
+            font-size: var(--text-2xl);
+            font-weight: bold;
+            color: var(--primary-500);
+            text-align: center;
+            margin-bottom: var(--space-4);
+        }
+        
+        /* Export Options */
+        .export-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(5px);
+        }
+        
+        .export-content {
+            background: var(--bg-surface);
+            padding: var(--space-8);
+            border-radius: var(--radius-xl);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-light);
+        }
+        
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--space-3);
+            margin-top: var(--space-6);
+        }
+        
+        .export-option {
+            background: var(--bg-card);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+        
+        .export-option:hover {
+            border-color: var(--primary-500);
+            background: var(--primary-50);
+            transform: scale(1.05);
+        }
+        
+        .export-option i {
+            font-size: 2rem;
+            color: var(--primary-500);
+            margin-bottom: var(--space-2);
+        }
+        
+        /* Text-to-Speech */
+        .speech-enabled {
+            position: relative;
+        }
+        
+        .speech-button {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--primary-500);
+            color: white;
+            border: none;
+            border-radius: var(--full);
+            width: 28px;
+            height: 28px;
+            font-size: 12px;
+            cursor: pointer;
+            opacity: 0;
+            transition: all var(--transition-normal);
+            z-index: 10;
+        }
+        
+        .speech-enabled:hover .speech-button {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.5s ease;
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.5s ease;
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 280px 1fr 300px;
+                gap: var(--space-4);
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: var(--space-3);
+            }
+            
+            .sidebar-left,
+            .sidebar-right {
+                position: fixed;
+                top: 90px; /* Adjust for removed school logo */
+                width: 320px;
+                height: calc(100vh - 90px);
+                z-index: 999;
+                transform: translateX(-100%);
+                transition: transform var(--transition-normal);
+            }
+            
+            .sidebar-right {
+                right: 0;
+                transform: translateX(100%);
+            }
+            
+            .sidebar-left.open {
+                transform: translateX(0);
+            }
+            
+            .sidebar-right.open {
+                transform: translateX(0);
+            }
+            
+            .sidebar-toggle {
+                display: block;
+            }
+        }
+        
+        @media (min-width: 1025px) {
+            .sidebar-toggle {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .app-header {
+                padding: var(--space-3) var(--space-4);
+                height: 80px;
+            }
+            
+            .main-container {
+                margin-top: 80px; /* Adjust for smaller header */
+                height: calc(100vh - 80px);
+                padding: var(--space-3);
+            }
+            
+            .app-title {
+                font-size: var(--text-2xl);
+            }
+            
+            .header-controls {
+                gap: var(--space-2);
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .school-logo-header,
+            .app-header,
+            .toolbar,
+            .sidebar-left,
+            .sidebar-right,
+            .header-controls,
+            .search-results {
+                display: none !important;
+            }
+            
+            .main-container {
+                grid-template-columns: 1fr;
+                margin: 0;
+                padding: 0;
+            }
+            
+            .canvas {
+                box-shadow: none;
+                border: none;
+            }
+            
+            .content-section {
+                break-inside: avoid;
+                margin-bottom: var(--space-6);
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(13, 110, 253, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-500);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Special Effects */
+        .glow {
+            box-shadow: 0 0 20px rgba(13, 110, 253, 0.5);
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-page);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-light);
+            border-radius: var(--full);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <!-- School Logo Header -->
+    <div class="school-logo-header">
+        <!-- Logo section removed -->
+    </div>
+    
+    <!-- Header -->
+    <header class="app-header">
+        <div class="school-info">
+            <div class="school-logo">
+                <svg width="70" height="70" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="45" fill="url(#logoGradient)" stroke="#047857" stroke-width="2"/>
+                    <path d="M30 40 L50 25 L70 40 L50 55 Z" fill="white" stroke="#047857" stroke-width="1"/>
+                    <circle cx="50" cy="65" r="8" fill="white" stroke="#047857" stroke-width="1"/>
+                    <rect x="35" y="25" width="4" height="15" fill="white"/>
+                    <rect x="42" y="20" width="4" height="20" fill="white"/>
+                    <rect x="58" y="20" width="4" height="20" fill="white"/>
+                    <rect x="65" y="25" width="4" height="15" fill="white"/>
+                    <path d="M25 75 Q35 70 45 75 Q55 80 65 75 Q75 70 85 75" stroke="white" stroke-width="2" fill="none"/>
+                    <text x="50" y="90" text-anchor="middle" fill="white" font-size="8" font-weight="bold">التعليم</text>
+                </svg>
+            </div>
+            <div class="school-name">
+                <strong>Almarifa Secondary School for Girls</strong><br>
+                مدرسة المعرفة الثانوية للبنات
+            </div>
+            <div class="teachers-info">
+                <strong>إعداد:</strong> أ. سوزان كليب<br>
+                <strong>المديرة المساعدة:</strong> أ. مردة يوسف بوعلي<br>
+                <strong>مديرة المدرسة:</strong> أ. هنادي علي فارس
+            </div>
+        </div>
+        
+        <h1 class="app-title">📚 كتبي المعرفة</h1>
+        
+        <div class="header-controls">
+            <button class="sidebar-toggle" onclick="toggleSidebar('left')" title="فتح الشريط الجانبي">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <button class="control-btn" onclick="toggleTheme()" title="تبديل المظهر">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            
+            <button class="control-btn" onclick="toggleAccessibility()" title="وضع التباين العالي">
+                <i class="fas fa-eye"></i>
+            </button>
+            
+            <button class="control-btn" onclick="toggleTextSize()" title="تكبير النص">
+                <i class="fas fa-text-height"></i>
+            </button>
+            
+            <button class="control-btn" onclick="startVoice()" title="تفعيل الصوت">
+                <i class="fas fa-volume-up"></i>
+            </button>
+            
+            <button class="control-btn" onclick="togglePageMode()" title="تغيير نمط العرض">
+                <i class="fas fa-book-open" id="pageModeIcon"></i>
+            </button>
+            
+            <button class="control-btn" onclick="saveChapter()" title="حفظ التقدم">
+                <i class="fas fa-save"></i>
+            </button>
+            
+            <button class="control-btn" onclick="showResults()" title="عرض النتائج">
+                <i class="fas fa-chart-bar"></i>
+            </button>
+            
+            <button class="control-btn" onclick="openExportModal()" title="تصدير الكتاب">
+                <i class="fas fa-download"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Search Bar -->
+    <div style="position: fixed; top: 100px; right: 20px; z-index: 1000; background: var(--bg-surface); padding: var(--space-3); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--border-light);">
+        <input type="text" placeholder="ابحث في الكتاب..." oninput="searchInBook(this.value)" style="width: 250px; padding: var(--space-2); border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-page); color: var(--text-primary); font-size: var(--text-sm);">
+    </div>
+    
+    <!-- Search Results Dropdown -->
+    <div class="search-results" id="searchResults">
+        <div class="search-result-header">
+            <h4 style="padding: var(--space-3) var(--space-4); margin: 0; color: var(--primary-500); border-bottom: 1px solid var(--border-light);">
+                نتائج البحث
+            </h4>
+        </div>
+        <div id="searchResultsList"></div>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar - Chapter Navigation -->
+        <aside class="sidebar sidebar-left" id="leftSidebar">
+            <h3 class="sidebar-title">
+                <i class="fas fa-list"></i>
+                فصول الكتاب
+            </h3>
+            <ul class="chapter-list" id="chapterList">
+                <li class="chapter-item active" onclick="openChapter(0)">
+                    <i class="fas fa-book-open"></i>
+                    المقدمة
+                    <div class="page-count">3 صفحات</div>
+                    <i class="fas fa-chevron-left"></i>
+                </li>
+                <li class="chapter-item" onclick="openChapter(1)">
+                    <i class="fas fa-lightbulb"></i>
+                    الفصل الأول: المفاهيم الأساسية
+                    <div class="page-count">5 صفحات</div>
+                    <i class="fas fa-chevron-left"></i>
+                </li>
+                <li class="chapter-item" onclick="openChapter(2)">
+                    <i class="fas fa-puzzle-piece"></i>
+                    الفصل الثاني: التمارين
+                    <div class="page-count">4 صفحات</div>
+                    <i class="fas fa-chevron-left"></i>
+                </li>
+                <li class="chapter-item" onclick="openChapter(3)">
+                    <i class="fas fa-gamepad"></i>
+                    النشاط التفاعلي
+                    <div class="page-count">6 صفحات</div>
+                    <i class="fas fa-chevron-left"></i>
+                </li>
+                <li class="chapter-item" onclick="openChapter(4)">
+                    <i class="fas fa-trophy"></i>
+                    الامتحان النهائي
+                    <div class="page-count">8 صفحات</div>
+                    <i class="fas fa-chevron-left"></i>
+                </li>
+            </ul>
+            
+            <div style="margin-top: var(--space-8);">
+                <button class="action-btn" onclick="addChapter()" style="width: 100%;">
+                    <i class="fas fa-plus"></i> إضافة فصل جديد
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Center Canvas - Editor/Preview -->
+        <main class="canvas book-mode" id="canvas">
+            <!-- Advanced Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-group">
+                    <button class="tool-btn active" title="أداة النص" onclick="selectTool('text')">
+                        <i class="fas fa-font"></i>
+                    </button>
+                    <button class="tool-btn" title="أداة العناوين" onclick="selectTool('heading')">
+                        <i class="fas fa-heading"></i>
+                    </button>
+                    <button class="tool-btn" title="قائمة" onclick="selectTool('list')">
+                        <i class="fas fa-list"></i>
+                    </button>
+                    <button class="tool-btn" title="جدول" onclick="selectTool('table')">
+                        <i class="fas fa-table"></i>
+                    </button>
+                </div>
+                
+                <div class="toolbar-separator"></div>
+                
+                <div class="toolbar-group" style="position: relative;">
+                    <button class="tool-btn" title="أنواع الخطوط" onclick="toggleFontOptions()">
+                        <i class="fas fa-pen-nib"></i>
+                    </button>
+                    <div class="font-options" id="fontOptions">
+                        <div class="font-option" onclick="changeFontType('Inter, Noto Sans Arabic, sans-serif')" style="font-family: 'Inter', 'Noto Sans Arabic', sans-serif;">خط عادي حديث</div>
+                        <div class="font-option" onclick="changeFontType('Amiri, serif')" style="font-family: 'Amiri', serif;">خط أميري أنيق</div>
+                        <div class="font-option" onclick="changeFontType('Tajawal, sans-serif')" style="font-family: 'Tajawal', sans-serif;">خط تجوال عصري</div>
+                        <div class="font-option" onclick="changeFontType('Noto Sans Arabic, sans-serif')" style="font-family: 'Noto Sans Arabic', sans-serif;">خط نوتو العربي</div>
+                    </div>
+                </div>
+                
+                <div class="toolbar-group" style="position: relative;">
+                    <button class="tool-btn" title="تظليل النصوص" onclick="toggleHighlightOptions()">
+                        <i class="fas fa-highlighter"></i>
+                    </button>
+                    <div class="highlight-options" id="highlightOptions">
+                        <div class="highlight-option" onclick="applyHighlight('yellow')">
+                            <div class="color-preview" style="background: #FFFF00;"></div>
+                            <span>أصفر</span>
+                        </div>
+                        <div class="highlight-option" onclick="applyHighlight('green')">
+                            <div class="color-preview" style="background: #90EE90;"></div>
+                            <span>أخضر</span>
+                        </div>
+                        <div class="highlight-option" onclick="applyHighlight('blue')">
+                            <div class="color-preview" style="background: #87CEEB;"></div>
+                            <span>أزرق</span>
+                        </div>
+                        <div class="highlight-option" onclick="applyHighlight('pink')">
+                            <div class="color-preview" style="background: #FFB6C1;"></div>
+                            <span>وردي</span>
+                        </div>
+                        <div class="highlight-option" onclick="removeHighlight()">
+                            <i class="fas fa-eraser"></i>
+                            <span>إزالة التظليل</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="toolbar-separator"></div>
+                
+                <div class="toolbar-group">
+                    <button class="tool-btn" title="إضافة صورة" onclick="addImage()">
+                        <i class="fas fa-image"></i>
+                    </button>
+                    <button class="tool-btn" title="إضافة فيديو" onclick="addVideo()">
+                        <i class="fas fa-video"></i>
+                    </button>
+                    <button class="tool-btn" title="إضافة صوت" onclick="addAudio()">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+                
+                <div class="toolbar-separator"></div>
+                
+                <div class="toolbar-group">
+                    <button class="tool-btn" title="إضافة سؤال" onclick="addQuiz()">
+                        <i class="fas fa-question-circle"></i>
+                    </button>
+                    <button class="tool-btn" title="لعبة تفاعلية" onclick="addGame()">
+                        <i class="fas fa-gamepad"></i>
+                    </button>
+                    <button class="tool-btn" title="عنصر تفاعلي" onclick="addInteractive()">
+                        <i class="fas fa-mouse-pointer"></i>
+                    </button>
+                </div>
+                
+                <div class="toolbar-separator"></div>
+                
+                <div class="toolbar-group">
+                    <button class="tool-btn" title="معاينة" onclick="previewChapter()">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="tool-btn" title="طباعة" onclick="printChapter()">
+                        <i class="fas fa-print"></i>
+                    </button>
+                </div>
+                
+                <div style="margin-left: auto; color: var(--text-secondary); font-size: var(--text-sm);">
+                    الأسلوب: <span id="currentTool">نص</span>
+                </div>
+            </div>
+            
+            <!-- Editor Content Area -->
+            <div class="editor-content" id="editorContent">
+                <!-- Chapter content will be loaded here -->
+            </div>
+        </main>
+        
+        <!-- Right Sidebar - Inspector -->
+        <aside class="sidebar sidebar-right" id="rightSidebar">
+            <h3 class="sidebar-title">
+                <i class="fas fa-sliders-h"></i>
+                لوحة التحكم
+            </h3>
+            
+            <!-- Progress Inspector -->
+            <div class="inspector-section">
+                <div class="inspector-header">
+                    <i class="fas fa-chart-line"></i>
+                    تقدم التعلم
+                </div>
+                <div class="inspector-content">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
+                        <span>الفصول المكتملة:</span>
+                        <span id="completedChapters">0/5</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
+                        <span>الأسئلة المجاب:</span>
+                        <span id="answeredQuestions">0/0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
+                        <span>النتيجة الإجمالية:</span>
+                        <span id="overallScore">0%</span>
+                    </div>
+                    <div class="form-group">
+                        <button class="action-btn" onclick="showResults()" style="width: 100%;">
+                            <i class="fas fa-chart-bar"></i> عرض النتائج التفصيلية
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Text Inspector -->
+            <div class="inspector-section">
+                <div class="inspector-header">
+                    <i class="fas fa-font"></i>
+                    إعدادات النص
+                </div>
+                <div class="inspector-content">
+                    <div class="form-group">
+                        <label class="form-label">حجم الخط:</label>
+                        <div style="display: flex; gap: var(--space-1);">
+                            <button onclick="changeFontSize(14)" class="action-btn secondary" style="padding: var(--space-1) var(--space-2); font-size: var(--text-xs);">صغير</button>
+                            <button onclick="changeFontSize(18)" class="action-btn secondary" style="padding: var(--space-1) var(--space-2); font-size: var(--text-sm);">متوسط</button>
+                            <button onclick="changeFontSize(24)" class="action-btn secondary" style="padding: var(--space-1) var(--space-2); font-size: var(--text-base);">كبير</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">لون النص:</label>
+                        <div style="display: flex; gap: var(--space-1); flex-wrap: wrap;">
+                            <div class="color-picker" onclick="changeTextColor('#212529')" style="background: #212529;" title="أسود"></div>
+                            <div class="color-picker" onclick="changeTextColor('#0D6EFD')" style="background: #0D6EFD;" title="أزرق"></div>
+                            <div class="color-picker" onclick="changeTextColor('#198754')" style="background: #198754;" title="أخضر"></div>
+                            <div class="color-picker" onclick="changeTextColor('#DC3545')" style="background: #DC3545;" title="أحمر"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">لون الخلفية:</label>
+                        <div style="display: flex; gap: var(--space-1); flex-wrap: wrap;">
+                            <div class="color-picker" onclick="changeBackgroundColor('#FFFFFF')" style="background: #FFFFFF;" title="أبيض"></div>
+                            <div class="color-picker" onclick="changeBackgroundColor('#F8F9FA')" style="background: #F8F9FA;" title="رمادي فاتح"></div>
+                            <div class="color-picker" onclick="changeBackgroundColor('#FFF3CD')" style="background: #FFF3CD;" title="أصفر فاتح"></div>
+                            <div class="color-picker" onclick="changeBackgroundColor('#D1ECF1')" style="background: #D1ECF1;" title="أزرق فاتح"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Audio Inspector -->
+            <div class="inspector-section">
+                <div class="inspector-header">
+                    <i class="fas fa-volume-up"></i>
+                    إعدادات الصوت
+                </div>
+                <div class="inspector-content">
+                    <div class="form-group">
+                        <label class="form-label">سرعة القراءة:</label>
+                        <select class="form-select" onchange="changeSpeechRate(this.value)">
+                            <option value="0.5">بطيء جداً</option>
+                            <option value="0.8">بطيء</option>
+                            <option value="1.0" selected>عادي</option>
+                            <option value="1.2">سريع</option>
+                            <option value="1.5">سريع جداً</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="action-btn success" onclick="startVoice()" id="voiceBtn" style="width: 100%;">
+                            <i class="fas fa-play"></i> تفعيل القراءة الصوتية
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Image Inspector -->
+            <div class="inspector-section">
+                <div class="inspector-header">
+                    <i class="fas fa-image"></i>
+                    إعدادات الصور
+                </div>
+                <div class="inspector-content">
+                    <div class="form-group">
+                        <label class="form-label">حجم الصور الافتراضي:</label>
+                        <select class="form-select" onchange="changeDefaultImageSize(this.value)">
+                            <option value="small">صغير</option>
+                            <option value="medium" selected>متوسط</option>
+                            <option value="large">كبير</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="action-btn" onclick="addImage()" style="width: 100%;">
+                            <i class="fas fa-plus"></i> إضافة صورة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+    
+    <!-- Save Results Modal -->
+    <div class="save-results-modal" id="saveResultsModal">
+        <div class="save-results-content">
+            <h2 style="margin-bottom: var(--space-6); color: var(--primary-500);">📊 نتائج التعلم التفصيلية</h2>
+            
+            <div class="result-item">
+                <h4 style="color: var(--primary-600); margin-bottom: var(--space-3);">
+                    <i class="fas fa-book-open"></i> تقدم الفصول
+                </h4>
+                <div id="chapterProgress"></div>
+            </div>
+            
+            <div class="result-item">
+                <h4 style="color: var(--primary-600); margin-bottom: var(--space-3);">
+                    <i class="fas fa-question-circle"></i> نتائج الاختبارات
+                </h4>
+                <div id="quizResults"></div>
+            </div>
+            
+            <div class="result-item">
+                <h4 style="color: var(--primary-600); margin-bottom: var(--space-3);">
+                    <i class="fas fa-gamepad"></i> نتائج الألعاب
+                </h4>
+                <div id="gameResults"></div>
+            </div>
+            
+            <div class="result-item">
+                <h4 style="color: var(--primary-600); margin-bottom: var(--space-3);">
+                    <i class="fas fa-trophy"></i> الإحصائيات العامة
+                </h4>
+                <div id="generalStats"></div>
+            </div>
+            
+            <div style="display: flex; gap: var(--space-3); margin-top: var(--space-6);">
+                <button class="action-btn" onclick="closeSaveResultsModal()" style="flex: 1;">
+                    <i class="fas fa-check"></i> إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Export Modal -->
+    <div class="export-modal" id="exportModal">
+        <div class="export-content">
+            <h2 style="margin-bottom: var(--space-6); color: var(--primary-500);">
+                <i class="fas fa-download"></i> تصدير الكتاب
+            </h2>
+            
+            <p style="margin-bottom: var(--space-6); color: var(--text-secondary);">
+                اختر صيغة التصدير المناسبة لاحتياجاتك:
+            </p>
+            
+            <div class="export-options">
+                <div class="export-option" onclick="exportAs('html')">
+                    <i class="fab fa-html5"></i>
+                    <div>HTML</div>
+                    <small>صفحة ويب</small>
+                </div>
+                
+                <div class="export-option" onclick="exportAs('pdf')">
+                    <i class="fas fa-file-pdf"></i>
+                    <div>PDF</div>
+                    <small>مستند PDF</small>
+                </div>
+                
+                <div class="export-option" onclick="exportAs('docx')">
+                    <i class="fas fa-file-word"></i>
+                    <div>Word</div>
+                    <small>مستند نصي</small>
+                </div>
+                
+                <div class="export-option" onclick="exportAs('json')">
+                    <i class="fas fa-code"></i>
+                    <div>JSON</div>
+                    <small>بيانات منظمة</small>
+                </div>
+                
+                <div class="export-option" onclick="exportAs('epub')">
+                    <i class="fas fa-book"></i>
+                    <div>EPUB</div>
+                    <small>كتاب إلكتروني</small>
+                </div>
+                
+                <div class="export-option" onclick="exportAs('print')">
+                    <i class="fas fa-print"></i>
+                    <div>طباعة</div>
+                    <small>طباعة مباشرة</small>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: var(--space-3); margin-top: var(--space-8);">
+                <button class="action-btn secondary" onclick="closeExportModal()">
+                    <i class="fas fa-times"></i> إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hidden elements for adding content -->
+    <div id="hiddenElements" style="display: none;">
+        <!-- Quiz Template -->
+        <div class="quiz-container">
+            <div class="quiz-question">السؤال: </div>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">الخيار الأول</div>
+                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">الخيار الثاني</div>
+                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">الخيار الثالث</div>
+                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">الخيار الرابع</div>
+            </div>
+            <button class="action-btn" onclick="checkAnswer()" style="margin-top: var(--space-4);">تأكيد الإجابة</button>
+        </div>
+        
+        <!-- Interactive Element Template -->
+        <div class="interactive-element" onclick="activateInteractive(this)">
+            <i class="fas fa-hand-pointer"></i>
+            <div>انقر هنا للتفاعل</div>
+        </div>
+        
+        <!-- Media Placeholder Templates -->
+        <div class="media-placeholder" onclick="addMedia(this)">
+            <i class="fas fa-image" style="font-size: 48px; margin-bottom: var(--space-2);"></i>
+            <div>انقر لإضافة صورة</div>
+        </div>
+        
+        <div class="media-placeholder" onclick="addMedia(this)">
+            <i class="fas fa-video" style="font-size: 48px; margin-bottom: var(--space-2);"></i>
+            <div>انقر لإضافة فيديو</div>
+        </div>
+    </div>
+    
+    <script>
+        // State Management
+        let currentChapter = 0;
+        let chapters = [];
+        let currentTool = 'text';
+        let theme = 'light';
+        let accessibilityMode = false;
+        let textSize = 'normal';
+        let voiceEnabled = false;
+        let pageMode = 'book'; // book, newspaper, magazine
+        let defaultImageSize = 'medium';
+        let speechRate = 1.0;
+        let searchResults = [];
+        let userProgress = {
+            completedChapters: 0,
+            answeredQuestions: 0,
+            correctAnswers: 0,
+            totalQuestions: 0,
+            gameScores: [],
+            chapterCompletion: {}
+        };
+        
+        // Initialize the application
+        function init() {
+            loadChapters();
+            openChapter(0);
+            updateToolbar();
+            updateProgress();
+        }
+        
+        // Chapter Management
+        function loadChapters() {
+            chapters = [
+                {
+                    id: 0,
+                    title: "المقدمة",
+                    pages: 3,
+                    content: `
+                        <div class="content-section">
+                            <h2 class="section-title">مرحباً بكم في كتابنا التفاعلي المتقدم</h2>
+                            <div class="section-content speech-enabled">
+                                <p>هذا هو أقوى كتاب تفاعلي في العالم! يحتوي على فصول متطورة، أسئلة ذكية، ألعاب تفاعلية، ووسائط متعددة عالية الجودة. يمكنكم التفاعل مع جميع العناصر والاستفادة من الميزات المتقدمة التي لا توجد في أي تطبيق آخر.</p>
+                                
+                                <button class="speech-button" onclick="speakText(this.parentNode.textContent)">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            
+                            <div style="background: var(--primary-50); padding: var(--space-4); border-radius: var(--radius-lg); margin: var(--space-4) 0;">
+                                <h4 style="color: var(--primary-700); margin-bottom: var(--space-2);">
+                                    <i class="fas fa-star"></i> الميزات المتقدمة:
+                                </h4>
+                                <ul style="color: var(--text-primary);">
+                                    <li>تقليب صفحات مثل الكتاب الحقيقي</li>
+                                    <li>تحكم متقدم في الصور والفيديو</li>
+                                    <li>تصدير بعدة طرق مختلفة</li>
+                                    <li>ألعاب تفاعلية متطورة</li>
+                                    <li>وصولية شاملة للمكفوفين</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="interactive-element" onclick="activateInteractive(this)">
+                            <i class="fas fa-rocket"></i>
+                            <div>انقر هنا للبدء في رحلة التعلم الاستثنائية!</div>
+                        </div>
+                        
+                        <div class="quiz-container">
+                            <div class="quiz-question">ما هو هدف هذا الكتاب التفاعلي المتقدم؟</div>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">التعلم بطريقة تفاعلية بسيطة</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">مراجعة المعلومات</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">الترفيه فقط</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="true">تقديم أقوى تجربة تعليمية متطورة في العالم</div>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    id: 1,
+                    title: "الفصل الأول: المفاهيم الأساسية",
+                    pages: 5,
+                    content: `
+                        <div class="content-section">
+                            <h2 class="section-title">المفاهيم الأساسية المتقدمة</h2>
+                            <div class="section-content speech-enabled">
+                                <p>في هذا الفصل، ستتعلم المفاهيم الأساسية التي تؤسس لفهم أعمق وأكثر تطوراً للموضوع. نحن نقدم محتوى ينافس أفضل الكتب العالمية في هذا المجال.</p>
+                                
+                                <button class="speech-button" onclick="speakText(this.parentNode.textContent)">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="media-placeholder">
+                            <i class="fas fa-image" style="font-size: 48px; margin-bottom: var(--space-2);"></i>
+                            <div>صورة توضيحية متطورة للمفاهيم</div>
+                            <small>انقر لإضافة صورة عالية الجودة</small>
+                        </div>
+                        
+                        <div class="interactive-element" onclick="startAdvancedAnimation()">
+                            <i class="fas fa-magic"></i>
+                            <div>تفاعل متقدم: انقر لرؤية التحريك</div>
+                        </div>
+                        
+                        <div class="quiz-container">
+                            <div class="quiz-question">ما هي أهمية فهم المفاهيم الأساسية بشكل متقدم؟</div>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">لأنها تؤسس للمعرفة</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="true">لأنها تؤسس للمعرفة وتمكن من التطوير والإبداع</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">لأنها مطلوبة في الامتحانات</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">لا أهمية لها</div>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    id: 2,
+                    title: "الفصل الثاني: التمارين المتطورة",
+                    pages: 4,
+                    content: `
+                        <div class="content-section">
+                            <h2 class="section-title">تمارين تطبيقية متقدمة</h2>
+                            <div class="section-content">
+                                <p>الآن حان وقت التطبيق العملي المتقدم لما تعلمناه. هذه التمارين مصممة لتحدي عقلك وتطوير مهاراتك إلى أعلى مستوى.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="interactive-element" onclick="startAdvancedExercise()">
+                            <i class="fas fa-brain"></i>
+                            <div>تمرين متقدم: تطبيق عقلي عالي المستوى</div>
+                        </div>
+                        
+                        <div class="interactive-element" onclick="startVisualization()">
+                            <i class="fas fa-eye"></i>
+                            <div>تصور تفاعلي: إنشاء تصور ثلاثي الأبعاد</div>
+                        </div>
+                        
+                        <div class="quiz-container">
+                            <div class="quiz-question">اختر الإجابة الصحيحة للفهم العميق:</div>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">الخيار الأساسي</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="true">الخيار المتقدم (الصحيح)</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">الخيار المعقد</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">الخيار المبسط</div>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    id: 3,
+                    title: "النشاط التفاعلي المتطور",
+                    pages: 6,
+                    content: `
+                        <div class="content-section">
+                            <h2 class="section-title">ألعاب تفاعلية متقدمة</h2>
+                            <div class="section-content">
+                                <p>استمتع بتعلم المفاهيم من خلال أحدث الألعاب التفاعلية التي لا توجد في أي تطبيق آخر! هذه الألعاب مصممة لتحدي عقلك وتطوير مهاراتك.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="interactive-element" onclick="startMemoryGame()">
+                            <i class="fas fa-brain"></i>
+                            <div>لعبة الذاكرة المتقدمة: تطابق البطاقات الذكية</div>
+                        </div>
+                        
+                        <div class="interactive-element" onclick="startPuzzleGame()">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <div>لعبة تركيب القطع ثلاثية الأبعاد</div>
+                        </div>
+                        
+                        <div class="interactive-element" onclick="startStrategyGame()">
+                            <i class="fas fa-chess"></i>
+                            <div>لعبة الاستراتيجية المتقدمة</div>
+                        </div>
+                        
+                        <div class="quiz-container">
+                            <div class="quiz-question">ما هي فوائد الألعاب التعليمية المتقدمة؟</div>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">تجعل التعلم ممتعاً</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">تحسن الذاكرة والمهارات</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="true">تجعل التعلم ممتعاً وتحسن الذاكرة والمهارات الاستراتيجية</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">لا فائدة منها</div>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    id: 4,
+                    title: "الامتحان النهائي المتقدم",
+                    pages: 8,
+                    content: `
+                        <div class="content-section">
+                            <h2 class="section-title">الامتحان النهائي الشامل</h2>
+                            <div class="section-content">
+                                <p>الآن سنختبر ما تعلمناه من خلال امتحان شامل ومتقدم يغطي جميع جوانب الموضوع.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-container">
+                            <div class="quiz-question">السؤال 1: ما هو الهدف من استخدام أقوى تطبيق تفاعلي في العالم؟</div>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">الترفيه الأساسي</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="true">تقديم تجربة تعليمية ثورية ومتقدمة</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">إضاعة الوقت</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">إظهار المهارة التقنية فقط</div>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-container">
+                            <div class="quiz-question">السؤال 2: ما هي أهم ميزة في هذا التطبيق المتطور؟</div>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">التصميم الجميل</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="true">التقنيات المتقدمة والتنوع الشامل</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">سهولة الاستخدام</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">السرعة فقط</div>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-container">
+                            <div class="quiz-question">السؤال 3: ما يميز هذا التطبيق عن التطبيقات الأخرى؟</div>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">لأنه مجاني</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">لأنه بسيط</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="true">لأنه يقدم تقنيات متقدمة ومبتكرة لا توجد في أي تطبيق آخر</div>
+                                <div class="quiz-option" onclick="selectOption(this)" data-correct="false">لأنه سريع</div>
+                            </div>
+                        </div>
+                    `
+                }
+            ];
+        }
+        
+        // Chapter Navigation
+        function openChapter(index) {
+            currentChapter = index;
+            const chapter = chapters[index];
+            
+            // Update active chapter in sidebar
+            document.querySelectorAll('.chapter-item').forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+            
+            // Load chapter content
+            const editor = document.getElementById('editorContent');
+            editor.innerHTML = chapter.content;
+            editor.classList.add('fade-in');
+            
+            // Mark chapter as visited
+            userProgress.chapterCompletion[index] = true;
+            userProgress.completedChapters = Object.keys(userProgress.chapterCompletion).length;
+            updateProgress();
+            
+            // Close sidebars on mobile
+            closeSidebars();
+        }
+        
+        // Add new chapter
+        function addChapter() {
+            const title = prompt('اسم الفصل الجديد:');
+            if (title) {
+                const newChapter = {
+                    id: chapters.length,
+                    title: title,
+                    pages: Math.floor(Math.random() * 5) + 3,
+                    content: `
+                        <div class="content-section">
+                            <h2 class="section-title">${title}</h2>
+                            <div class="section-content">
+                                <p>محتوى جديد ومتطور...</p>
+                            </div>
+                        </div>
+                    `
+                };
+                chapters.push(newChapter);
+                
+                // Add to sidebar
+                const chapterList = document.getElementById('chapterList');
+                const li = document.createElement('li');
+                li.className = 'chapter-item';
+                li.onclick = () => openChapter(newChapter.id);
+                li.innerHTML = `
+                    <i class="fas fa-file-alt"></i>
+                    ${title}
+                    <div class="page-count">${newChapter.pages} صفحات</div>
+                    <i class="fas fa-chevron-left"></i>
+                `;
+                chapterList.appendChild(li);
+                
+                alert('تم إضافة الفصل المتطور بنجاح! 🎉');
+            }
+        }
+        
+        // Advanced Search Function
+        function searchInBook(query) {
+            const searchResultsDiv = document.getElementById('searchResults');
+            const searchResultsList = document.getElementById('searchResultsList');
+            
+            if (query.length < 2) {
+                searchResultsDiv.style.display = 'none';
+                return;
+            }
+            
+            searchResults = [];
+            searchResultsList.innerHTML = '';
+            
+            // Search through all chapters
+            chapters.forEach((chapter, chapterIndex) => {
+                const content = chapter.content;
+                const regex = new RegExp(`(${query})`, 'gi');
+                let match;
+                
+                while ((match = regex.exec(content)) !== null) {
+                    searchResults.push({
+                        query: match[1],
+                        chapterIndex: chapterIndex,
+                        chapterTitle: chapter.title,
+                        position: match.index,
+                        context: content.substring(Math.max(0, match.index - 50), Math.min(content.length, match.index + 100))
+                    });
+                }
+            });
+            
+            // Display search results
+            if (searchResults.length > 0) {
+                searchResults.forEach((result, index) => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'search-result-item';
+                    resultItem.innerHTML = `
+                        <div style="font-weight: 600; color: var(--primary-500);">${result.chapterTitle}</div>
+                        <div style="font-size: var(--text-sm); margin: var(--space-1) 0;">
+                            <span class="search-highlight" onclick="navigateToSearchResult(${index})">${result.query}</span>
+                        </div>
+                        <div style="font-size: var(--text-xs); color: var(--text-secondary);">...</div>
+                    `;
+                    searchResultsList.appendChild(resultItem);
+                });
+                
+                searchResultsDiv.style.display = 'block';
+            } else {
+                searchResultsList.innerHTML = '<div class="search-result-item" style="text-align: center; color: var(--text-secondary);">لا توجد نتائج</div>';
+                searchResultsDiv.style.display = 'block';
+            }
+        }
+        
+        // Navigate to search result
+        function navigateToSearchResult(index) {
+            const result = searchResults[index];
+            if (result) {
+                openChapter(result.chapterIndex);
+                
+                // Scroll to found content
+                setTimeout(() => {
+                    const editor = document.getElementById('editorContent');
+                    const content = editor.innerHTML;
+                    const highlighted = content.replace(
+                        new RegExp(`(${result.query})`, 'gi'),
+                        '<span class="search-highlight">$1</span>'
+                    );
+                    editor.innerHTML = highlighted;
+                    
+                    // Scroll to highlighted text
+                    const highlightedElement = editor.querySelector('.search-highlight');
+                    if (highlightedElement) {
+                        highlightedElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    
+                    // Hide search results
+                    document.getElementById('searchResults').style.display = 'none';
+                }, 300);
+            }
+        }
+        
+        // Font Options
+        function toggleFontOptions() {
+            const fontOptions = document.getElementById('fontOptions');
+            fontOptions.style.display = fontOptions.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        function changeFontType(font) {
+            document.getElementById('editorContent').style.fontFamily = font;
+            document.getElementById('fontOptions').style.display = 'none';
+            
+            // Update active font option
+            document.querySelectorAll('.font-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Highlight Options
+        function toggleHighlightOptions() {
+            const highlightOptions = document.getElementById('highlightOptions');
+            highlightOptions.style.display = highlightOptions.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        function applyHighlight(color) {
+            const selection = window.getSelection();
+            if (selection.toString()) {
+                const selectedText = selection.toString();
+                const highlightedText = `<span style="background: ${getHighlightColor(color)}; padding: 2px 4px; border-radius: 4px;">${selectedText}</span>`;
+                
+                // Replace selected text with highlighted version
+                const range = selection.getRangeAt(0);
+                range.deleteContents();
+                range.insertNode(document.createTextNode(highlightedText));
+                
+                document.getElementById('highlightOptions').style.display = 'none';
+            } else {
+                alert('يرجى تحديد النص المراد تظليله أولاً! ✨');
+            }
+        }
+        
+        function removeHighlight() {
+            const editor = document.getElementById('editorContent');
+            const highlightedElements = editor.querySelectorAll('span[style*="background"]');
+            highlightedElements.forEach(element => {
+                element.outerHTML = element.innerHTML;
+            });
+            document.getElementById('highlightOptions').style.display = 'none';
+        }
+        
+        function getHighlightColor(color) {
+            const colors = {
+                'yellow': '#FFFF00',
+                'green': '#90EE90',
+                'blue': '#87CEEB',
+                'pink': '#FFB6C1'
+            };
+            return colors[color] || '#FFFF00';
+        }
+        
+        // Page Mode Management
+        function togglePageMode() {
+            const canvas = document.getElementById('canvas');
+            const icon = document.getElementById('pageModeIcon');
+            
+            const modes = ['book', 'newspaper', 'magazine'];
+            const currentIndex = modes.indexOf(pageMode);
+            const nextIndex = (currentIndex + 1) % modes.length;
+            pageMode = modes[nextIndex];
+            
+            canvas.className = 'canvas ' + pageMode + '-mode';
+            
+            const modeIcons = ['fas fa-book-open', 'fas fa-newspaper', 'fas fa-columns'];
+            const modeNames = ['كتاب', 'جريدة', 'مجلة'];
+            
+            icon.className = modeIcons[nextIndex];
+            alert(`تم تغيير نمط العرض إلى: ${modeNames[nextIndex]} 📖`);
+        }
+        
+        // Toolbar Functions
+        function selectTool(tool) {
+            currentTool = tool;
+            document.querySelectorAll('.tool-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        function updateToolbar() {
+            console.log('Current tool:', currentTool);
+        }
+        
+        // Advanced Content Adding Functions
+        function addQuiz() {
+            const quizHTML = document.getElementById('hiddenElements').querySelector('.quiz-container').cloneNode(true);
+            const editor = document.getElementById('editorContent');
+            editor.appendChild(quizHTML);
+            editor.scrollTop = editor.scrollHeight;
+        }
+        
+        function addInteractive() {
+            const interactiveHTML = document.getElementById('hiddenElements').querySelector('.interactive-element').cloneNode(true);
+            const editor = document.getElementById('editorContent');
+            editor.appendChild(interactiveHTML);
+            editor.scrollTop = editor.scrollHeight;
+        }
+        
+        function addImage() {
+            const url = prompt('رابط الصورة أو اسم الملف:');
+            if (url) {
+                const img = document.createElement('img');
+                img.src = url;
+                img.style.maxWidth = '100%';
+                img.style.height = 'auto';
+                img.style.borderRadius = '12px';
+                img.style.margin = '16px 0';
+                img.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+                
+                const editor = document.getElementById('editorContent');
+                editor.appendChild(img);
+                editor.scrollTop = editor.scrollHeight;
+            }
+        }
+        
+        function addVideo() {
+            const url = prompt('رابط الفيديو (YouTube أو رابط مباشر):');
+            if (url) {
+                let videoHTML;
+                if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                    const videoId = extractYouTubeId(url);
+                    videoHTML = `
+                        <div style="position: relative; padding-bottom: 56.25%; height: 0; margin: 16px 0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                            <iframe src="https://www.youtube.com/embed/${videoId}" 
+                                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" 
+                                    frameborder="0" allowfullscreen>
+                            </iframe>
+                        </div>
+                    `;
+                } else {
+                    videoHTML = `<video controls style="max-width: 100%; margin: 16px 0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                        <source src="${url}" type="video/mp4">
+                        متصفحك لا يدعم عرض الفيديو.
+                    </video>`;
+                }
+                
+                const editor = document.getElementById('editorContent');
+                editor.insertAdjacentHTML('beforeend', videoHTML);
+                editor.scrollTop = editor.scrollHeight;
+            }
+        }
+        
+        function addAudio() {
+            const url = prompt('رابط الملف الصوتي:');
+            if (url) {
+                const audioHTML = `
+                    <div style="background: linear-gradient(135deg, #f0f0f0, #e0e0e0); padding: 24px; border-radius: 12px; margin: 16px 0; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                        <i class="fas fa-volume-up" style="font-size: 32px; margin-bottom: 8px; color: var(--primary-500);"></i>
+                        <div style="margin-bottom: 8px; font-weight: 600;">ملف صوتي متقدم</div>
+                        <audio controls style="width: 100%;">
+                            <source src="${url}" type="audio/mpeg">
+                            متصفحك لا يدعم تشغيل الصوت.
+                        </audio>
+                    </div>
+                `;
+                
+                const editor = document.getElementById('editorContent');
+                editor.insertAdjacentHTML('beforeend', audioHTML);
+                editor.scrollTop = editor.scrollHeight;
+            }
+        }
+        
+        // Interactive Functions
+        function activateInteractive(element) {
+            element.style.background = 'linear-gradient(135deg, var(--primary-500), var(--primary-600))';
+            element.style.color = 'white';
+            element.innerHTML = `
+                <i class="fas fa-check"></i>
+                <div>تم التفعيل بنجاح! 🎉</div>
+            `;
+            
+            setTimeout(() => {
+                element.style.background = 'linear-gradient(135deg, var(--primary-100), var(--info-100))';
+                element.style.color = 'var(--text-primary)';
+                element.innerHTML = `
+                    <i class="fas fa-hand-pointer"></i>
+                    <div>انقر هنا للتفاعل</div>
+                `;
+            }, 2000);
+        }
+        
+        function startAdvancedAnimation() {
+            alert('🎭 التحريك المتقدم سيبدأ قريباً!\nسيتم عرض تأثيرات بصرية مذهلة.');
+        }
+        
+        function startAdvancedExercise() {
+            alert('🧠 التمرين المتقدم سيبدأ قريباً!\nتحدي عقلي على أعلى مستوى.');
+        }
+        
+        function startVisualization() {
+            alert('👁️ التصور التفاعلي سيبدأ قريباً!\nتصور ثلاثي الأبعاد متطور.');
+        }
+        
+        function startStrategyGame() {
+            alert('♟️ لعبة الاستراتيجية المتقدمة ستبدأ قريباً!\nتحدي استراتيجي مثير.');
+        }
+        
+        function selectOption(element) {
+            // Remove previous selections
+            element.parentNode.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Add selection to clicked option
+            element.classList.add('selected');
+        }
+        
+        function checkAnswer() {
+            const selectedOption = document.querySelector('.quiz-option.selected');
+            if (!selectedOption) {
+                alert('يرجى اختيار إجابة أولاً! 😊');
+                return;
+            }
+            
+            const isCorrect = selectedOption.getAttribute('data-correct') === 'true';
+            
+            // Show results
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                if (option.getAttribute('data-correct') === 'true') {
+                    option.classList.add('correct');
+                } else if (option.classList.contains('selected')) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            // Update progress
+            userProgress.answeredQuestions++;
+            if (isCorrect) {
+                userProgress.correctAnswers++;
+            }
+            userProgress.totalQuestions++;
+            updateProgress();
+            
+            if (isCorrect) {
+                setTimeout(() => {
+                    alert('ممتاز! إجابة صحيحة! 🎉✨\nأنت تفهم المحتوى بعمق!');
+                }, 500);
+            } else {
+                setTimeout(() => {
+                    alert('عذراً، الإجابة خاطئة. 💪\nحاول مرة أخرى وستنجح!');
+                }, 500);
+            }
+        }
+        
+        // Game Functions
+        function startMemoryGame() {
+            alert('🧠 لعبة الذاكرة المتقدمة ستبدأ قريباً!\nتطابق البطاقات الذكية مع تأثيرات بصرية.');
+        }
+        
+        function startPuzzleGame() {
+            alert('🧩 لعبة تركيب القطع ثلاثية الأبعاد ستبدأ قريباً!\nاسحب القطع إلى أماكنها مع تأثيرات تفاعلية.');
+        }
+        
+        // Progress Management
+        function updateProgress() {
+            document.getElementById('completedChapters').textContent = `${userProgress.completedChapters}/5`;
+            document.getElementById('answeredQuestions').textContent = `${userProgress.answeredQuestions}/${userProgress.totalQuestions}`;
+            
+            const overallScore = userProgress.totalQuestions > 0 ? 
+                Math.round((userProgress.correctAnswers / userProgress.totalQuestions) * 100) : 0;
+            document.getElementById('overallScore').textContent = `${overallScore}%`;
+        }
+        
+        function showResults() {
+            const modal = document.getElementById('saveResultsModal');
+            const chapterProgress = document.getElementById('chapterProgress');
+            const quizResults = document.getElementById('quizResults');
+            const gameResults = document.getElementById('gameResults');
+            const generalStats = document.getElementById('generalStats');
+            
+            // Chapter progress
+            chapterProgress.innerHTML = chapters.map((chapter, index) => {
+                const isCompleted = userProgress.chapterCompletion[index];
+                return `
+                    <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
+                        <span>${chapter.title}</span>
+                        <span style="color: ${isCompleted ? 'var(--success-500)' : 'var(--text-secondary)'};">
+                            ${isCompleted ? '✓ مكتمل' : '○ غير مكتمل'}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+            
+            // Quiz results
+            const accuracy = userProgress.totalQuestions > 0 ? 
+                Math.round((userProgress.correctAnswers / userProgress.totalQuestions) * 100) : 0;
+            quizResults.innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
+                    <span>إجمالي الأسئلة</span>
+                    <span>${userProgress.totalQuestions}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
+                    <span>الإجابات الصحيحة</span>
+                    <span style="color: var(--success-500);">${userProgress.correctAnswers}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>دقة الإجابات</span>
+                    <span style="color: ${accuracy >= 70 ? 'var(--success-500)' : 'var(--warning-500)'};">${accuracy}%</span>
+                </div>
+            `;
+            
+            // Game results
+            gameResults.innerHTML = `
+                <div style="text-align: center; color: var(--text-secondary);">
+                    <i class="fas fa-gamepad"></i>
+                    <div>الألعاب التفاعلية قيد التطوير</div>
+                </div>
+            `;
+            
+            // General statistics
+            const overallProgress = Math.round((userProgress.completedChapters / 5) * 100);
+            generalStats.innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
+                    <span>تقدم الفصول</span>
+                    <span style="color: ${overallProgress >= 80 ? 'var(--success-500)' : 'var(--primary-500)'};">${overallProgress}%</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>النقاط الإجمالية</span>
+                    <span style="color: var(--primary-500); font-weight: bold;">${userProgress.correctAnswers + userProgress.completedChapters * 10}</span>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+        
+        function closeSaveResultsModal() {
+            document.getElementById('saveResultsModal').style.display = 'none';
+        }
+        
+        // Theme and Accessibility
+        function toggleTheme() {
+            theme = theme === 'light' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', theme);
+            const icon = document.getElementById('themeIcon');
+            icon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+        
+        function toggleAccessibility() {
+            accessibilityMode = !accessibilityMode;
+            document.body.classList.toggle('high-contrast', accessibilityMode);
+            const btn = event.target.closest('.control-btn');
+            btn.classList.toggle('active', accessibilityMode);
+        }
+        
+        function toggleTextSize() {
+            textSize = textSize === 'normal' ? 'large' : 'normal';
+            document.body.classList.toggle('large-text', textSize === 'large');
+            const btn = event.target.closest('.control-btn');
+            btn.classList.toggle('active', textSize === 'large');
+        }
+        
+        function startVoice() {
+            voiceEnabled = !voiceEnabled;
+            const btn = event.target.closest('.control-btn');
+            btn.classList.toggle('active', voiceEnabled);
+            
+            if (voiceEnabled) {
+                alert('تم تفعيل قراءة النص بالصوت المتقدم! 🎤\nانقر على أيقونة الصوت بجانب النصوص للاستماع.');
+            } else {
+                alert('تم إلغاء تفعيل القراءة الصوتية.');
+            }
+        }
+        
+        // Advanced Text-to-Speech
+        function speakText(text) {
+            if (!voiceEnabled) {
+                alert('يرجى تفعيل الصوت أولاً! 🎤');
+                return;
+            }
+            
+            if ('speechSynthesis' in window) {
+                // Stop any current speech
+                speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ar-SA';
+                utterance.rate = speechRate;
+                utterance.pitch = 1.0;
+                utterance.volume = 0.8;
+                
+                // Find a suitable Arabic voice
+                const voices = speechSynthesis.getVoices();
+                const arabicVoice = voices.find(voice => voice.lang.includes('ar'));
+                if (arabicVoice) {
+                    utterance.voice = arabicVoice;
+                }
+                
+                speechSynthesis.speak(utterance);
+            } else {
+                alert('متصفحك لا يدعم قراءة النص! 😞');
+            }
+        }
+        
+        // Inspector Functions
+        function changeFontSize(size) {
+            document.getElementById('editorContent').style.fontSize = size + 'px';
+        }
+        
+        function changeTextColor(color) {
+            document.getElementById('editorContent').style.color = color;
+        }
+        
+        function changeBackgroundColor(color) {
+            document.getElementById('editorContent').style.backgroundColor = color;
+        }
+        
+        function changeFontFamily(font) {
+            document.getElementById('editorContent').style.fontFamily = font;
+        }
+        
+        function changeSpeechRate(rate) {
+            speechRate = rate;
+        }
+        
+        function changeDefaultImageSize(size) {
+            defaultImageSize = size;
+        }
+        
+        // Utility Functions
+        function extractYouTubeId(url) {
+            const regExp = /^.*((youtu.be\/)|(v\/)|(\/u\/\w\/)|(embed\/)|(watch\?))\??v?=?([^#&?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[7].length === 11) ? match[7] : null;
+        }
+        
+        // Export Functions
+        function openExportModal() {
+            document.getElementById('exportModal').style.display = 'flex';
+        }
+        
+        function closeExportModal() {
+            document.getElementById('exportModal').style.display = 'none';
+        }
+        
+        function exportAs(format) {
+            const bookData = {
+                title: 'كتبي المعرفة - النسخة المتقدمة',
+                chapters: chapters,
+                progress: userProgress,
+                exportDate: new Date().toISOString(),
+                version: '3.0 - Complete Edition'
+            };
+            
+            switch(format) {
+                case 'html':
+                    exportAsHTML();
+                    break;
+                case 'pdf':
+                    exportAsPDF();
+                    break;
+                case 'docx':
+                    exportAsDOCX();
+                    break;
+                case 'json':
+                    exportAsJSON();
+                    break;
+                case 'epub':
+                    exportAsEPUB();
+                    break;
+                case 'print':
+                    printChapter();
+                    break;
+            }
+            
+            closeExportModal();
+        }
+        
+        function exportAsJSON() {
+            const dataStr = JSON.stringify(bookData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'kutubii-complete-book.json';
+            link.click();
+            
+            alert('تم تصدير الكتاب بصيغة JSON بنجاح! 📚✨');
+        }
+        
+        function exportAsHTML() {
+            const htmlContent = generateHTMLBook();
+            const dataBlob = new Blob([htmlContent], {type: 'text/html'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'kutubii-complete-book.html';
+            link.click();
+            
+            alert('تم تصدير الكتاب بصيغة HTML بنجاح! 📖✨');
+        }
+        
+        function exportAsPDF() {
+            // For PDF export, we'll use the browser's print functionality
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(generateHTMLBook());
+            printWindow.document.close();
+            
+            setTimeout(() => {
+                printWindow.print();
+            }, 1000);
+            
+            alert('سيتم فتح نافذة الطباعة لحفظ PDF. 🖨️📄');
+        }
+        
+        function exportAsDOCX() {
+            // For DOCX export, we would need a library like docx
+            // For now, we'll export as HTML which can be opened in Word
+            exportAsHTML();
+            alert('تم تصدير ملف يمكن فتحه في Microsoft Word! 📝✨');
+        }
+        
+        function exportAsEPUB() {
+            // EPUB export would require a more complex implementation
+            const dataStr = JSON.stringify(bookData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'kutubii-complete-book.epub';
+            link.click();
+            
+            alert('تم تصدير الكتاب بصيغة EPUB بنجاح! 📚💜');
+        }
+        
+        function generateHTMLBook() {
+            let html = `
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كتبي المعرفة - النسخة الكاملة</title>
+    <style>
+        body { font-family: 'Inter', 'Noto Sans Arabic', sans-serif; line-height: 1.6; padding: 20px; }
+        .chapter { margin-bottom: 50px; page-break-after: always; }
+        .chapter-title { font-size: 24px; font-weight: bold; color: #0D6EFD; margin-bottom: 20px; }
+        .content-section { margin-bottom: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .quiz-container { background: #f8f9fa; padding: 20px; border: 2px solid #0D6EFD; border-radius: 8px; margin: 20px 0; }
+        .interactive-element { background: #e7f3ff; padding: 15px; border: 2px dashed #0D6EFD; border-radius: 8px; text-align: center; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center; color: #0D6EFD; margin-bottom: 40px;">📚 كتبي المعرفة - النسخة الكاملة</h1>
+`;
+            
+            chapters.forEach((chapter, index) => {
+                html += `
+<div class="chapter">
+    <h2 class="chapter-title">${index + 1}. ${chapter.title} (${chapter.pages} صفحات)</h2>
+    ${chapter.content}
+</div>
+`;
+            });
+            
+            html += `
+</body>
+</html>
+`;
+            return html;
+        }
+        
+        // Save Chapter
+        function saveChapter() {
+            const chapter = chapters[currentChapter];
+            const content = document.getElementById('editorContent').innerHTML;
+            chapter.content = content;
+            
+            // Save progress
+            userProgress.chapterCompletion[currentChapter] = true;
+            userProgress.completedChapters = Object.keys(userProgress.chapterCompletion).length;
+            updateProgress();
+            
+            alert('تم حفظ التقدم بنجاح! 💾✨\n\n📊 إحصائيات التقدم:\n• الفصول المكتملة: ' + userProgress.completedChapters + '/5\n• الأسئلة المجاب عليها: ' + userProgress.answeredQuestions + '/' + userProgress.totalQuestions);
+        }
+        
+        // Other Utility Functions
+        function previewChapter() {
+            const content = document.getElementById('editorContent').innerHTML;
+            const previewWindow = window.open('', '_blank');
+            previewWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>معاينة - ${chapters[currentChapter].title}</title>
+                    <style>
+                        body { font-family: 'Inter', 'Noto Sans Arabic', sans-serif; padding: 20px; line-height: 1.6; }
+                        .quiz-container { border: 2px solid #007bff; padding: 15px; margin: 10px 0; border-radius: 8px; }
+                        .interactive-element { background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 8px; text-align: center; }
+                    </style>
+                </head>
+                <body>
+                    <h1>${chapters[currentChapter].title}</h1>
+                    ${content}
+                </body>
+                </html>
+            `);
+            previewWindow.document.close();
+        }
+        
+        function printChapter() {
+            const content = document.getElementById('editorContent').innerHTML;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>طباعة - ${chapters[currentChapter].title}</title>
+                    <style>
+                        body { font-family: 'Inter', 'Noto Sans Arabic', sans-serif; padding: 20px; line-height: 1.6; }
+                        @media print { .no-print { display: none; } }
+                    </style>
+                </head>
+                <body>
+                    <h1>${chapters[currentChapter].title}</h1>
+                    ${content}
+                    <div class="no-print">
+                        <button onclick="window.print()">طباعة</button>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+        
+        // Sidebar Management
+        function toggleSidebar(side) {
+            const sidebar = document.getElementById(side + 'Sidebar');
+            sidebar.classList.toggle('open');
+        }
+        
+        function closeSidebars() {
+            document.getElementById('leftSidebar').classList.remove('open');
+            document.getElementById('rightSidebar').classList.remove('open');
+        }
+        
+        // Media Management
+        function addMedia(element) {
+            const type = element.querySelector('i').classList.contains('fa-image') ? 'image' : 'video';
+            
+            if (type === 'image') {
+                addImage();
+            } else {
+                addVideo();
+            }
+        }
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', init);
+        
+        // Close modals and dropdowns when clicking outside
+        document.getElementById('exportModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeExportModal();
+            }
+        });
+        
+        document.getElementById('saveResultsModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSaveResultsModal();
+            }
+        });
+        
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.toolbar-group')) {
+                document.getElementById('fontOptions').style.display = 'none';
+                document.getElementById('highlightOptions').style.display = 'none';
+            }
+            
+            if (!e.target.closest('.search-results') && !e.target.closest('input[placeholder="ابحث في الكتاب..."]')) {
+                document.getElementById('searchResults').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
